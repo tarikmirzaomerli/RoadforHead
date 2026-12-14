@@ -1,0 +1,4 @@
+villager_elder_normal,0,0,144,160,0.5,0.0
+villager_elder_kneel,144,0,144,160,0.5,0.0
+villager_young_normal,288,0,144,160,0.5,0.0
+villager_young_kneel,432,0,144,160,0.5,0.0

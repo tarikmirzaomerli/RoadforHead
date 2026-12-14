@@ -1,0 +1,8 @@
+boss_door_closed,0,192,192,320,0.5,0.0
+boss_door_open,192,192,192,320,0.5,0.0
+fg_sil_pillar,384,128,128,384,0.5,0.0
+fg_sil_chains,512,192,128,320,0.5,1.0
+fg_sil_arch_beam,640,320,256,192,0.5,1.0
+fg_sil_railing,640,192,256,128,0.5,0.0
+volumetric_beam,896,128,128,384,0.5,1.0
+wet_floor_sheen,0,64,256,64,0.5,0.5

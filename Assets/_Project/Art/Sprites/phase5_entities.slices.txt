@@ -1,0 +1,10 @@
+swinging_bell,0,592,160,176,0.5,0.92
+crumbling_bridge_0,176,704,192,64,0.5,0.5
+crumbling_bridge_1,384,704,192,64,0.5,0.5
+trap_totem_idle,592,576,112,192,0.5,0.0
+trap_totem_charge,720,576,112,192,0.5,0.0
+echo_shrine_0,848,544,144,224,0.5,0.0
+echo_shrine_1,1008,544,144,224,0.5,0.0
+guardian_idle,0,192,256,256,0.5,0.0
+guardian_slash,272,192,256,256,0.5,0.0
+guardian_kneel,544,192,256,256,0.5,0.0

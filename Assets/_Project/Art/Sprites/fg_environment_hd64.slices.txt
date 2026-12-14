@@ -1,0 +1,9 @@
+env_underbridge_vault,0,896,192,128,0.5,1.0
+env_wall_sconce_lit,208,912,64,112,0.5,0.5
+env_hanging_ivy_curtain,288,864,128,160,0.5,1.0
+env_stone_lantern_post,432,832,96,192,0.5,0.0
+env_crumbled_statue_prop,544,864,128,160,0.5,0.0
+env_gothic_arch_frame,688,768,256,256,0.5,0.0
+env_fg_arch_silhouette,960,704,256,320,0.5,0.0
+env_fg_mist_band,0,512,512,192,0.5,0.0
+hud_heart_frame,544,624,256,80,0.0,1.0
