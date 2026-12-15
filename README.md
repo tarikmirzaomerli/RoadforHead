@@ -77,7 +77,6 @@ Assets/
 ## Known Prototype Limitations
 
 This repository is preserved honestly as an active prototype / learning milestone:
-* **Background Art Consistency:** `parallax_bg.png` still mixes pixel-art and upscaled resolution layers across its panels.
 * **Architecture Refactoring Backlog:** `PlayerController.cs` (~1,260 LOC) and `ShovelCampaignBuilder.cs` (~2,000 LOC) grew monotonically during rapid prototyping. Splitting player states into a dedicated state machine and moving room definitions to ScriptableObjects would be the first architectural step before scaling further.
 
 ---
