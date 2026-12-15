@@ -77,8 +77,8 @@ Assets/
 ## Known Prototype Limitations
 
 This repository is preserved honestly as an active prototype / learning milestone:
-* **Visual Art Polish:** Some attack frames in `player_sheet.png` contain minor sprite-cell bleed, `boss_animated_hd64.png` has a visual style mismatch on its energy weapon, and `parallax_bg.png` mixes resolutions across layers.
-* **Architecture Refactoring Backlog:** `PlayerController.cs` (~1,260 LOC) and `ShovelCampaignBuilder.cs` (~2,000 LOC) grew monotonically during rapid prototyping, and earlier scene builder iterations (`FullCampaignBuilder.cs`, `MainSceneBuilder.cs`) remain in `Scripts/Editor/` for reference. Splitting player states into a dedicated state machine and moving room definitions to ScriptableObjects would be the first architectural step before scaling further.
+* **Background Art Consistency:** `parallax_bg.png` still mixes pixel-art and upscaled resolution layers across its panels.
+* **Architecture Refactoring Backlog:** `PlayerController.cs` (~1,260 LOC) and `ShovelCampaignBuilder.cs` (~2,000 LOC) grew monotonically during rapid prototyping. Splitting player states into a dedicated state machine and moving room definitions to ScriptableObjects would be the first architectural step before scaling further.
 
 ---
 
