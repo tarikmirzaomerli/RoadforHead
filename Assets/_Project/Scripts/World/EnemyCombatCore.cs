@@ -84,15 +84,23 @@ namespace RoadforHead.World
         private Material _origMat;
         private float _flashTimer;
         private bool _flashGold;
-        private float _jitterTimer;
-        private float _squashTimer;
+        private EnemyMotionJuice _juice;
+        private int _lastHitDir;
         private float _staggerTimer;
         private float _hitstunTimer;
         private float _staggerStarTimer;
         private float _knockbackVelX;
-        private Vector3 _baseScale = Vector3.one;
-        private Vector3 _visualBaseLocalPos;
         private Transform _visualTarget;
+
+        public EnemyMotionJuice Juice
+        {
+            get
+            {
+                if (_juice == null && spriteRenderer != null && spriteRenderer.transform != transform)
+                    _juice = EnemyMotionJuice.For(spriteRenderer.transform);
+                return _juice;
+            }
+        }
 
         // Diegetic World-Space HP Bar (with Dead Cells white trailing drain!)
         private GameObject _hpBarRoot;
@@ -130,13 +138,11 @@ namespace RoadforHead.World
             {
                 _origMat = spriteRenderer.sharedMaterial;
                 _visualTarget = spriteRenderer.transform;
-                _visualBaseLocalPos = _visualTarget.localPosition;
-                _baseScale = _visualTarget.localScale;
+                _juice = EnemyMotionJuice.For(_visualTarget);
             }
             else
             {
                 _visualTarget = transform;
-                _baseScale = transform.localScale;
             }
 
             if (groundLayer.value == 0)
@@ -159,6 +165,7 @@ namespace RoadforHead.World
         public void ShowTelegraphAlert(float duration = 0.42f)
         {
             CombatFeel.SpawnTelegraphAlert(transform, new Vector3(0f, alertHeight, 0f), duration);
+            if (Juice != null) Juice.TriggerTelegraph(0, duration);
         }
 
         public void ApplyStagger(float duration = 2.0f)
@@ -167,7 +174,7 @@ namespace RoadforHead.World
             _staggerTimer = Mathf.Max(_staggerTimer, duration);
             _flashTimer = 0.11f;
             _flashGold = true;
-            _squashTimer = 1.0f;
+            if (Juice != null) Juice.TriggerHitRecoil(_lastHitDir, true);
             OnStaggerStarted?.Invoke();
             PixelVFX.SpawnRingWave(transform.position + Vector3.up * (hpBarHeight * 0.55f),
                 new Color(1f, 0.90f, 0.42f, 0.95f), 2.6f, 0.28f);
@@ -188,12 +195,10 @@ namespace RoadforHead.World
             }
 
             CurrentHp = Mathf.Max(0, CurrentHp - finalDamage);
-            EntityFluidAnimator fluid = GetComponentInChildren<EntityFluidAnimator>();
-            if (fluid != null) fluid.TriggerHitRecoil(hit.hitDir, crit || hit.weight >= HitWeight.Heavy);
+            _lastHitDir = hit.hitDir;
+            if (Juice != null) Juice.TriggerHitRecoil(hit.hitDir, crit || hit.weight >= HitWeight.Heavy);
             _flashTimer = crit ? 0.105f : 0.080f;
             _flashGold = crit;
-            _jitterTimer = crit ? 0.115f : 0.080f;
-            _squashTimer = crit ? 1.18f : 0.88f;
             if (hitstunDuration > 0f && !hit.isPogo)
                 _hitstunTimer = Mathf.Max(_hitstunTimer, crit ? hitstunDuration * 1.45f : hitstunDuration);
 
@@ -276,18 +281,6 @@ namespace RoadforHead.World
             float udt = Time.unscaledDeltaTime;
             float dt = Time.deltaTime;
 
-            // Keep hit-rattle running EVEN on death during the Hit-Stop freeze!
-            if (_jitterTimer > 0f && _visualTarget != null)
-            {
-                _jitterTimer -= udt;
-                if (_visualTarget != transform)
-                {
-                    float jx = _jitterTimer > 0f ? UnityEngine.Random.Range(-0.10f, 0.10f) : 0f;
-                    float jy = _jitterTimer > 0f ? UnityEngine.Random.Range(-0.055f, 0.055f) : 0f;
-                    _visualTarget.localPosition = _visualBaseLocalPos + new Vector3(jx, jy, 0f);
-                }
-            }
-
             if (IsDead) return;
 
             if (_flashTimer > 0f)
@@ -302,18 +295,6 @@ namespace RoadforHead.World
                 {
                     spriteRenderer.sharedMaterial = _origMat;
                 }
-            }
-
-            if (_squashTimer > 0f && _visualTarget != null)
-            {
-                _squashTimer = Mathf.MoveTowards(_squashTimer, 0f, udt * 6.5f);
-                float sx = 1f + _squashTimer * 0.24f;
-                float sy = 1f - _squashTimer * 0.19f;
-                _visualTarget.localScale = new Vector3(_baseScale.x * sx, _baseScale.y * sy, _baseScale.z);
-            }
-            else if (_visualTarget != null && _visualTarget != transform)
-            {
-                _visualTarget.localScale = _baseScale;
             }
 
             if (_hitstunTimer > 0f) _hitstunTimer -= dt;
@@ -337,7 +318,7 @@ namespace RoadforHead.World
         {
             if (IsDead) return;
             IsDead = true;
-            _jitterTimer = 0.12f;
+            if (Juice != null) Juice.NotifyDeath();
 
             // Disable colliders immediately so dead enemy never blocks or damages player
             foreach (var col in GetComponentsInChildren<Collider2D>()) col.enabled = false;

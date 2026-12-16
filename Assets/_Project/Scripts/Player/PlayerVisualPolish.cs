@@ -7,7 +7,7 @@ namespace RoadforHead.Player
     /// Fluid secondary animation & Blasphemous visual polish for the Traveler (V9 Overhaul):
     /// - Gravity-draped penitent crimson scarf: hangs naturally downward along the back when idle,
     ///   and billows organically backward ONLY when running, jumping, or dodging!
-    /// - Smooth breathing cadence + rhythmic stride bob + forward sprint lean so movement never feels stiff!
+    /// - Small stride lift while running on the ground; idle stays planted (breathing comes from the sprite clip)
     /// - Diegetic golden Cloudstep Air-Jump Halo beneath the player's boots whenever an aerial hit refreshes SPACE!
     /// </summary>
     [RequireComponent(typeof(PlayerController))]
@@ -128,19 +128,16 @@ namespace RoadforHead.Player
                 }
             }
 
-            // 2. Fluid breathing + stride vertical bob on visual sprite (eliminates stiff "log" posture!)
+            // 2. Stride lift while running on the ground only; never below the planted base position
             if (_player.spriteRenderer != null && _rb != null)
             {
                 Transform vis = _player.spriteRenderer.transform;
                 float bobY = 0f;
-                if (_player.IsGrounded && !_player.IsDashing && !_player.IsRolling)
-                {
-                    if (speed01 > 0.15f)
-                        bobY = Mathf.Abs(Mathf.Sin(Time.time * 12.5f)) * 0.055f * speed01;
-                    else
-                        bobY = Mathf.Sin(Time.time * 2.8f) * 0.022f;
-                }
-                vis.localPosition = Vector3.Lerp(vis.localPosition, _baseSpriteLocalPos + new Vector3(0f, bobY, 0f), Mathf.Clamp01(dt * 18f));
+                if (_player.IsGrounded && !_player.IsDashing && !_player.IsRolling && speed01 > 0.2f)
+                    bobY = Mathf.Abs(Mathf.Sin(Time.time * 12.5f)) * 0.025f;
+                Vector3 pos = Vector3.Lerp(vis.localPosition, _baseSpriteLocalPos + new Vector3(0f, bobY, 0f), Mathf.Clamp01(dt * 18f));
+                pos.y = Mathf.Max(pos.y, _baseSpriteLocalPos.y);
+                vis.localPosition = pos;
             }
 
             // 3. Diegetic golden Cloudstep Air-Jump Ready Halo under boots!

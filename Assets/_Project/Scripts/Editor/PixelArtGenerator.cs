@@ -293,37 +293,41 @@ namespace RoadforHead.EditorTools
             string legacyJump = $"{AnimRoot}/Player_Jump.anim";
             if (File.Exists(ToAbsolutePath(legacyJump))) AssetDatabase.DeleteAsset(legacyJump);
 
-            AnimationClip cIdle = CreateSpriteClip("Player_Idle", PrefixFrames("player_idle"), 5.5f, true);
+            AnimationClip cIdle = CreateWeightedSpriteClip("Player_Idle", PrefixFrames("player_idle"), new[] { 0.24f, 0.16f, 0.24f, 0.16f }, true);
             AnimationClip cRunStart = CreateSpriteClip("Player_RunStart", PrefixFrames("player_runstart"), 14f, false);
-            AnimationClip cRun = CreateSpriteClip("Player_Run", PrefixFrames("player_run"), 11f, true);
+            AnimationClip cRun = CreateWeightedSpriteClip("Player_Run", PrefixFrames("player_run"), new[] { 0.085f, 0.075f, 0.095f, 0.085f, 0.075f, 0.095f }, true);
             AnimationClip cTurnSkid = CreateSpriteClip("Player_TurnSkid", PrefixFrames("player_turnskid"), 18f, false);
-            AnimationClip cJumpStart = CreateSpriteClip("Player_JumpStart", PrefixFrames("player_jumpstart"), 18f, false);
+            AnimationClip cJumpStart = CreateWeightedSpriteClip("Player_JumpStart", PrefixFrames("player_jumpstart"), new[] { 0.055f, 0.040f, 0.050f }, false);
             AnimationClip cJumpRise = CreateSpriteClip("Player_JumpRise", PrefixFrames("player_jumprise"), 10f, true);
             AnimationClip cJumpApex = CreateSpriteClip("Player_JumpApex", PrefixFrames("player_jumpapex"), 9f, true);
             AnimationClip cFall = CreateSpriteClip("Player_Fall", PrefixFrames("player_fall"), 10f, true);
-            AnimationClip cLand = CreateSpriteClip("Player_Land", PrefixFrames("player_land"), 18f, false);
-            AnimationClip cHardLand = CreateSpriteClip("Player_HardLand", PrefixFrames("player_hardland"), 15f, false);
+            AnimationClip cLand = CreateWeightedSpriteClip("Player_Land", PrefixFrames("player_land"), new[] { 0.065f, 0.055f }, false);
+            AnimationClip cHardLand = CreateWeightedSpriteClip("Player_HardLand", PrefixFrames("player_hardland"), new[] { 0.085f, 0.075f, 0.065f, 0.055f }, false);
             AnimationClip cWall = CreateSpriteClip("Player_WallSlide", PrefixFrames("player_wallslide"), 10f, true);
             AnimationClip cDash = CreateSpriteClip("Player_Dash", PrefixFrames("player_dash"), 18f, true);
             AnimationClip cRoll = CreateSpriteClip("Player_DodgeRoll", PrefixFrames("player_roll"), 18f, false);
-            AnimationClip cAtk1 = CreateSpriteClip("Player_AttackHorizontal", PrefixFrames("player_atk_h"), 17f, false);
-            AnimationClip cAtk2 = CreateSpriteClip("Player_AttackCombo2", PrefixFrames("player_atk_c2"), 17f, false);
-            AnimationClip cAtk3 = CreateSpriteClip("Player_AttackCombo3", PrefixFrames("player_atk_c3"), 15f, false);
-            AnimationClip cAtkDash = CreateSpriteClip("Player_AttackDashThrust", PrefixFrames("player_atk_dash"), 18f, false);
-            AnimationClip cAtkAir = CreateSpriteClip("Player_AttackAir", PrefixFrames("player_atk_air"), 17f, false);
-            AnimationClip cAtkU = CreateSpriteClip("Player_AttackUp", PrefixFrames("player_atk_u"), 17f, false);
-            AnimationClip cAtkD = CreateSpriteClip("Player_AttackDown_Pogo", PrefixFrames("player_atk_d"), 17f, false);
+            AnimationClip cAtk1 = CreateWeightedSpriteClip("Player_AttackHorizontal", PrefixFrames("player_atk_h"), new[] { 0.075f, 0.040f, 0.045f, 0.065f, 0.085f }, false);
+            AnimationClip cAtk2 = CreateWeightedSpriteClip("Player_AttackCombo2", PrefixFrames("player_atk_c2"), new[] { 0.070f, 0.040f, 0.045f, 0.065f, 0.085f }, false);
+            AnimationClip cAtk3 = CreateWeightedSpriteClip("Player_AttackCombo3", PrefixFrames("player_atk_c3"), new[] { 0.090f, 0.075f, 0.040f, 0.045f, 0.075f, 0.105f }, false);
+            AnimationClip cAtkDash = CreateWeightedSpriteClip("Player_AttackDashThrust", PrefixFrames("player_atk_dash"), new[] { 0.060f, 0.035f, 0.045f, 0.065f, 0.085f }, false);
+            AnimationClip cAtkAir = CreateWeightedSpriteClip("Player_AttackAir", PrefixFrames("player_atk_air"), new[] { 0.065f, 0.040f, 0.055f, 0.075f }, false);
+            AnimationClip cAtkU = CreateWeightedSpriteClip("Player_AttackUp", PrefixFrames("player_atk_u"), new[] { 0.065f, 0.040f, 0.055f, 0.075f }, false);
+            AnimationClip cAtkD = CreateWeightedSpriteClip("Player_AttackDown_Pogo", PrefixFrames("player_atk_d"), new[] { 0.065f, 0.040f, 0.055f, 0.075f }, false);
             AnimationClip cDive = CreateSpriteClip("Player_DiveSlam", PrefixFrames("player_diveslam"), 16f, true);
-            AnimationClip cParry = CreateSpriteClip("Player_ParryStance", PrefixFrames("player_parry"), 14f, false);
+            AnimationClip cParry = CreateWeightedSpriteClip("Player_ParryStance", PrefixFrames("player_parry"), new[] { 0.045f, 0.060f, 0.085f, 0.070f }, false);
             AnimationClip cCharge = CreateSpriteClip("Player_ChargeHold", PrefixFrames("player_charge"), 10f, true);
             AnimationClip cTether = CreateSpriteClip("Player_TetherCast", PrefixFrames("player_tether"), 14f, true);
             AnimationClip cHurt = CreateSpriteClip("Player_Hurt", PrefixFrames("player_hurt"), 14f, false);
             AnimationClip cRaise = CreateSpriteClip("Player_Cutscene_RaiseStaff", PrefixFrames("player_raise"), 9f, false);
 
+            // The scene references this controller by GUID: build it aside and overwrite the existing file in place.
             string controllerPath = $"{AnimRoot}/PlayerAnimator.controller";
-            if (File.Exists(ToAbsolutePath(controllerPath))) AssetDatabase.DeleteAsset(controllerPath);
+            string tempFolder = $"{AnimRoot}/__ControllerRebuild";
+            if (AssetDatabase.IsValidFolder(tempFolder)) AssetDatabase.DeleteAsset(tempFolder);
+            AssetDatabase.CreateFolder(AnimRoot, "__ControllerRebuild");
+            string buildPath = $"{tempFolder}/PlayerAnimator.controller";
 
-            AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+            AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(buildPath);
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
             controller.AddParameter("IsGrounded", AnimatorControllerParameterType.Bool);
             controller.AddParameter("VelocityY", AnimatorControllerParameterType.Float);
@@ -481,6 +485,18 @@ namespace RoadforHead.EditorTools
             AddOneShotReturn(sRaise, sIdle);
 
             EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssets();
+            if (File.Exists(ToAbsolutePath(controllerPath)))
+            {
+                File.Copy(ToAbsolutePath(buildPath), ToAbsolutePath(controllerPath), true);
+                AssetDatabase.ImportAsset(controllerPath, ImportAssetOptions.ForceUpdate);
+            }
+            else
+            {
+                string moveError = AssetDatabase.MoveAsset(buildPath, controllerPath);
+                if (!string.IsNullOrEmpty(moveError)) throw new IOException(moveError);
+            }
+            AssetDatabase.DeleteAsset(tempFolder);
         }
 
         private static void AddTimedReturn(AnimatorState from, AnimatorState to, float exitTime, params (string p, AnimatorConditionMode m, float t)[] conds)
@@ -522,6 +538,36 @@ namespace RoadforHead.EditorTools
                 for (int i = 0; i < frames.Length; i++) keys[i] = new ObjectReferenceKeyframe { time = i / fps, value = frames[i] };
                 if (loop && frames.Length > 1) keys[frames.Length] = new ObjectReferenceKeyframe { time = frames.Length / fps, value = frames[0] };
                 AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
+            }
+            AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
+            settings.loopTime = loop;
+            AnimationUtility.SetAnimationClipSettings(clip, settings);
+            AssetDatabase.CreateAsset(clip, clipPath);
+            return clip;
+        }
+
+        private static AnimationClip CreateWeightedSpriteClip(
+            string clipName, Sprite[] frames, float[] frameDurations, bool loop, float sampleRate = 60f)
+        {
+            string clipPath = $"{AnimRoot}/{clipName}.anim";
+            if (File.Exists(ToAbsolutePath(clipPath))) AssetDatabase.DeleteAsset(clipPath);
+            AnimationClip clip = new AnimationClip { frameRate = sampleRate };
+            EditorCurveBinding binding = new EditorCurveBinding { type = typeof(SpriteRenderer), path = "", propertyName = "m_Sprite" };
+            if (frames != null && frames.Length > 0)
+            {
+                var keys = new List<ObjectReferenceKeyframe>(frames.Length + 1);
+                float time = 0f;
+                for (int i = 0; i < frames.Length; i++)
+                {
+                    keys.Add(new ObjectReferenceKeyframe { time = time, value = frames[i] });
+                    time += frameDurations[Mathf.Min(i, frameDurations.Length - 1)];
+                }
+                if (loop)
+                    keys.Add(new ObjectReferenceKeyframe { time = time, value = frames[0] });
+                else
+                    // Unity ends a sprite clip one sample after its last key: hold the last frame for its full duration.
+                    keys.Add(new ObjectReferenceKeyframe { time = time - 1f / sampleRate, value = frames[frames.Length - 1] });
+                AnimationUtility.SetObjectReferenceCurve(clip, binding, keys.ToArray());
             }
             AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
             settings.loopTime = loop;

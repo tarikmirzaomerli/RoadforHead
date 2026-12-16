@@ -1,0 +1,39 @@
+# Unity generated & cache directories (huge token traps)
+Library/
+Temp/
+Obj/
+Logs/
+Build/
+Builds/
+MemoryCaptures/
+Recordings/
+UserSettings/
+.vs/
+.idea/
+.gradle/
+ExportedObj/
+
+# Unity IDE / binary / metadata noise
+*.meta
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.dll
+*.exe
+
+# Binary audio assets
+Assets/_Project/Audio/
+*.wav
+*.mp3
+*.ogg

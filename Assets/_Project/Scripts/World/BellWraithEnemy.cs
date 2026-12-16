@@ -71,6 +71,9 @@ namespace RoadforHead.World
             float dt = Time.deltaTime;
             _animTimer += dt;
 
+            if (_combat.Juice != null)
+                _combat.Juice.SetLocomotion(!_combat.IsStaggered, 1f, true, spriteRenderer != null && spriteRenderer.flipX ? -1 : 1);
+
             if (_player == null) _player = FindAnyObjectByType<PlayerController>();
 
             if (_knockbackVel.sqrMagnitude > 0.04f)
@@ -177,6 +180,7 @@ namespace RoadforHead.World
                 _swoopStart = transform.position;
                 _hitPlayerThisSwoop = false;
                 _afterimageTimer = 0f;
+                if (_combat.Juice != null) _combat.Juice.TriggerAttackStrike(spriteRenderer != null && spriteRenderer.flipX ? -1 : 1);
                 CombatFeel.PlayEnemyAttackSfx(transform.position, false, 1.55f);
             }
         }

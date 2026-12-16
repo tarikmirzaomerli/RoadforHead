@@ -82,6 +82,10 @@ namespace RoadforHead.World
             float dt = Time.deltaTime;
             _animTimer += dt;
 
+            // Stationary caster: idle breathing only, even while knockback slides the root.
+            if (_combat.Juice != null)
+                _combat.Juice.SetLocomotion(false, 0f, false, spriteRenderer != null && spriteRenderer.flipX ? -1 : 1);
+
             // Clamp knockback to priest's platform so he NEVER floats off ledges into mid-air!
             _combat.StepKnockback(dt, _homeX - 1.35f, _homeX + 1.35f);
 
@@ -211,6 +215,8 @@ namespace RoadforHead.World
 
             DeflectableProjectile orb = orbObj.AddComponent<DeflectableProjectile>();
             orb.Launch(dir, orbSpeed, gameObject, orbShadow0, orbShadow1, orbGold0, orbGold1, deflectSfx);
+            // Negated facing: the staff discharge kicks the robe backward instead of lunging forward.
+            if (_combat.Juice != null) _combat.Juice.TriggerAttackStrike(dir.x < 0f ? 1 : -1, 0.8f);
             CombatFeel.PlayEnemyAttackSfx(origin, false, 1.22f);
 
             PixelVFX.SpawnLightFlash(origin, new Color(0.75f, 0.36f, 1f, 1f), 2.2f, 3.5f, 0.16f);

@@ -84,6 +84,12 @@ namespace RoadforHead.World
             float dt = Time.deltaTime;
             _animTimer += dt;
 
+            if (_combat.Juice != null)
+            {
+                bool walking = !_combat.IsStaggered && !_combat.IsHitStunned && (_state == State.Patrol || _state == State.Chase);
+                _combat.Juice.SetLocomotion(walking, _state == State.Chase ? 1f : patrolSpeed / chaseSpeed, false, _facing);
+            }
+
             if (_player == null) _player = FindAnyObjectByType<PlayerController>();
 
             _combat.StepKnockback(dt, patrolLeftX - 0.8f, patrolRightX + 0.8f);
@@ -213,6 +219,7 @@ namespace RoadforHead.World
                 _animTimer = 0f;
                 _attackHitPlayer = false;
                 _afterimageTimer = 0f;
+                if (_combat.Juice != null) _combat.Juice.TriggerAttackStrike(_facing);
                 CameraFollow.Shake(0.11f, 0.10f);
                 CombatFeel.PlayEnemyAttackSfx(transform.position, false, 0.92f);
                 PixelVFX.SpawnSmokePuff(transform.position + Vector3.up * 0.12f,

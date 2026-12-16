@@ -376,7 +376,6 @@ namespace RoadforHead.Player
             else animDirMode = 0;
 
             _player.TriggerAttackAnim(animDirMode);
-            _player.ApplySquashStretch(animDirMode == 4 ? 1.18f : 1.09f, animDirMode == 4 ? 0.86f : 0.93f);
 
             bool isFinisher = !isDownPogo && !isUpAttack && (activeCombo == 3 || isDashLunge);
             HitWeight hitWeight = isFinisher ? HitWeight.Crit : (activeCombo == 2 ? HitWeight.Medium : HitWeight.Light);

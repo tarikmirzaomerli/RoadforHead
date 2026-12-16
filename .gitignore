@@ -63,3 +63,7 @@ crashlytics-build.properties
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Local AI handoff scratchpad
+HANDOFF.md
+

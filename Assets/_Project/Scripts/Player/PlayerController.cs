@@ -68,7 +68,8 @@ namespace RoadforHead.Player
         public SpriteRenderer spriteRenderer;
         public Animator animator;
         public Light2D staffLight;
-        public float squashRecoverSpeed = 14f;
+        public float squashSpringFrequency = 19f;
+        public float squashSpringDamping = 0.68f;
 
         [Header("Health & Audio")]
         public int maxHealth = 3;
@@ -128,6 +129,8 @@ namespace RoadforHead.Player
         private Vector3 _checkpointPos;
         private bool _wasGrounded;
         private Vector3 _visualScale = Vector3.one;
+        private Vector3 _scaleVel;
+        private float _attackLean;
         private float _dashBufferTimer;
         private float _parryBufferTimer;
         private MeleeAndPogo _meleeRef;
@@ -999,6 +1002,10 @@ namespace RoadforHead.Player
                 case 6: TriggerAnim(AnimAttackAir); break;
                 default: TriggerAnim(AnimAttackHoriz); break;
             }
+
+            bool heavy = directionMode == 4;
+            ApplySquashStretch(heavy ? 1.18f : 1.12f, heavy ? 0.85f : 0.90f);
+            _attackLean = heavy ? -7f : -4.5f;
         }
 
         public void PlayStaffRaiseCue()
@@ -1029,6 +1036,7 @@ namespace RoadforHead.Player
         public void ApplySquashStretch(float scaleX, float scaleY)
         {
             _visualScale = new Vector3(scaleX, scaleY, 1f);
+            _scaleVel = Vector3.zero;
             if (visualRoot != null)
             {
                 visualRoot.localScale = _visualScale;
@@ -1037,7 +1045,8 @@ namespace RoadforHead.Player
 
         private void UpdateSquashAndStretch(float dt)
         {
-            _visualScale = Vector3.Lerp(_visualScale, Vector3.one, dt * squashRecoverSpeed);
+            EnemyMotionJuice.StepSpring(ref _visualScale, ref _scaleVel, Vector3.one, squashSpringFrequency, squashSpringDamping, dt);
+            _attackLean = Mathf.Lerp(_attackLean, 0f, 1f - Mathf.Exp(-9f * dt));
             if (visualRoot != null)
             {
                 visualRoot.localScale = _visualScale;
@@ -1051,7 +1060,7 @@ namespace RoadforHead.Player
                 {
                     targetLean = -Mathf.Clamp(Mathf.Abs(_rb.linearVelocity.x) / maxMoveSpeed, 0f, 1f) * 3.2f;
                 }
-                Quaternion targetRot = Quaternion.Euler(0f, 0f, targetLean);
+                Quaternion targetRot = Quaternion.Euler(0f, 0f, targetLean + _attackLean);
                 visualRoot.localRotation = Quaternion.Slerp(visualRoot.localRotation, targetRot, dt * 14f);
             }
         }
